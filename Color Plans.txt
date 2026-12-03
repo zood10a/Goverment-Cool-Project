@@ -1,0 +1,40 @@
+Democracy - Blue
+Oligarchy - Purple
+Autocracy - Red 
+
+.Democracy {
+    display: none;
+    background-color: lightblue;
+}
+
+.Democracy-box {
+    display: none;
+    background-color: lightblue;
+}
+
+.Oligarchy {
+    display: none;
+    background-color: lightgreen;
+}
+
+.Oligarchy-box {
+    display: none;
+    background-color: lightgreen;
+}
+
+.autocracy {
+    display: none;
+    background-color: lightcoral;
+}
+
+.autocracy-box {
+    display: none;
+    background-color: lightcoral;
+}
+
+.Main-box::before {
+    background: var(--tint, linear-gradient(135deg, rgba(26,26,46,.75), rgba(74,21,75,.75)));
+}
+.Main-box:has(.circle-btn:nth-child(1):hover) { --tint: rgba(0, 123, 255, 0.45); }
+.Main-box:has(.circle-btn:nth-child(2):hover) { --tint: rgba(120, 40, 160, 0.55); }
+.Main-box:has(.circle-btn:nth-child(3):hover) { --tint: rgba(160, 20, 50, 0.55); }

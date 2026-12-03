@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+}
+
+section {
+    height: 100vh;
+    scroll-snap-align: start;      /* makes the snapping work */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;              /* stops content spilling into the next section */
+}
+
+
+.Main-box {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #4a154b 100%);
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-around;  /* left/right */
+    align-items: center;            /* up/down, works now that there's height */
+    width: 100%;
+    height: 200px;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.Main-Text {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 350px;
+    color: white;
+}
+
+.button-icon {
+    width: 100%;
+    height: 100%;
+}
+
+.circle-btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.circle-btn::after, .circle-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;      /* needed: the * rule doesn't apply to pseudo-elements */
+    border: 5px var(--ring-style, solid) var(--ring-color, white);
+    border-radius: 50%;
+    pointer-events: none;        /* so clicks still reach the button */
+}
+
+.circle-btn::before {
+    filter: blur(12px);              /* creates the glow effect */
+}
+
+.circle-btn:hover::before {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+.democracy-btn {
+    --ring-style: solid;
+    --ring-color: blue;
+}
+
+.oligarchy-btn {
+    --ring-style: solid;
+    --ring-color: purple;
+}
+
+.autocracy-btn {
+    --ring-style: solid;
+    --ring-color: red;
+}
+
+.circle-btn:hover {
+    background-color: #0056b3;
+}
+
+
+.Main-box {
+    position: relative;
+    overflow: hidden;
+}
+
+/* the three background layers, hidden by default */
+.Main-box > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* fills the whole section */
+    filter: brightness(0.5);      /* darkens it so the text stays readable */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+    pointer-events: none;         /* so the image never blocks hovering the buttons */
+}
+
+/* keep the heading and buttons above the layers */
+.Main-Text,
+.button-container {
+    position: relative;
+    z-index: 1;
+}
+
+.Main-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--tint, linear-gradient(135deg, rgba(26,26,46,.75), rgba(74,21,75,.75)));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.Main-box:has(.circle-btn:hover)::before {
+    opacity: 1;
+}
+
+.Main-Text,
+.button-container {
+    position: relative;
+    z-index: 2;
+}
+
+.Main-box > img {
+    filter: brightness(0.4) saturate(0.7);
+}
+
+.Main-box:has(.circle-btn:nth-child(1):hover) { --tint: rgba(10, 45, 90, 0.466); }   /* deep navy blue */
+.Main-box:has(.circle-btn:nth-child(2):hover) { --tint: rgba(65, 14, 109, 0.473); }   /* deep purple */
+.Main-box:has(.circle-btn:nth-child(3):hover) { --tint: rgba(90, 15, 35, 0.425); }   /* dark wine red */
+
+/* fade in the matching layer on hover */
+.Main-box:has(.circle-btn:nth-child(1):hover) img.Democracy,
+.Main-box:has(.circle-btn:nth-child(2):hover) img.Oligarchy,
+.Main-box:has(.circle-btn:nth-child(3):hover) img.autocracy {
+    opacity: 1;
+}
