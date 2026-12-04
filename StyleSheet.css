@@ -1,8 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Amethysta&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: "Amethysta", serif;
+}
+
+.amethysta-regular {
+  font-family: "Amethysta", serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 html {
@@ -37,7 +45,7 @@ section {
 }
 
 .Main-Text {
-    font-size: 2rem;
+    font-size: 50px;
     margin-bottom: 20px;
     text-align: center;
     margin-top: 350px;
@@ -167,4 +175,32 @@ section {
 .Main-box:has(.circle-btn:nth-child(2):hover) img.Oligarchy,
 .Main-box:has(.circle-btn:nth-child(3):hover) img.autocracy {
     opacity: 1;
+}
+
+.Main-Text {
+    transition: opacity 0.25s ease;
+}
+
+.Democracy-box {
+    background-color: rgb(10, 45, 90) ;
+}
+
+.Democracy-box h1,p {
+    color: white;
+}
+
+.Oligarchy-box {
+    background-color: rgb(65, 14, 109);
+}
+
+.Oligarchy-box h1,p {
+    color: white;
+}
+
+.Autocracy-box {
+    background-color: rgb(90, 15, 35);
+}
+
+.Autocracy-box h1,p {
+    color: white;
 }

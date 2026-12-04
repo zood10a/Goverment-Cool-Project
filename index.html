@@ -12,15 +12,15 @@
     <div class="container">
 
         <section class="Main-box">
-                <h1 class="Main-Text">These are the three forms of government</h1>
+                <h1 class="Main-Text">Three Forms of Government</h1>
                 <div class="button-container">
-                    <button class="Main circle-btn democracy-btn" onclick="showContent('Democracy')"> <img class="button-icon" src="Vector Arts/ButtonD.png" alt="Democracy Button"></button>
-                    <button class="Main circle-btn oligarchy-btn" onclick="showContent('Oligarchy')"> <img class="button-icon" src="Vector Arts/Oligarchy.png" alt="Oligarchy Button"></button>   
-                    <button class="Main circle-btn autocracy-btn" onclick="showContent('autocracy')"> <img class="button-icon" src="Vector Arts/Autocracy.png" alt="Autocracy Button"></button>
+                    <button class="Main circle-btn democracy-btn" data-title="Democracy" onclick="showContent('Democracy')"> <img class="button-icon" src="Vector Arts/ButtonD.png" alt="Democracy Button"></button>
+                    <button class="Main circle-btn oligarchy-btn" data-title="Oligarchy" onclick="showContent('Oligarchy')"> <img class="button-icon" src="Vector Arts/Oligarchy.png" alt="Oligarchy Button"></button>   
+                    <button class="Main circle-btn autocracy-btn"" data-title="Autocracy" onclick="showContent('Autocracy')"> <img class="button-icon" src="Vector Arts/Autocracy.png" alt="Autocracy Button"></button>
                 </div>
                 <img class="Democracy" src="Vector Arts/us-supreme-court-building-2225765_1280.jpg" alt="Box 1 Image">
                 <img class="Oligarchy" src="Vector Arts/palazzo-ducale-doges-palace-venice.jpg" alt="Box 2 Image">
-                <img class="autocracy" src="Vector Arts/winter-palace-in-st-petersburg.jpg" alt="Box 3 Image">        
+                <img class="Autocracy" src="Vector Arts/winter-palace-in-st-petersburg.jpg" alt="Box 3 Image">        
         </section>
 
         <section class="Democracy-box">
@@ -34,7 +34,7 @@
         </section>
 
 
-        <section class="autocracy-box">
+        <section class="Autocracy-box">
                 <h1>Box 4</h1>
                 <p>This is the content of Box 4.</p>
         </section>
@@ -43,3 +43,30 @@
 </body>
 
 </html>
+
+<script>
+    const heading = document.querySelector('.Main-Text');
+    const defaultText = heading.textContent;     // "These are the three forms of government"
+    let timer;
+
+    function setHeading(text) {
+        clearTimeout(timer);                     // avoids glitches when moving between buttons quickly
+        heading.style.opacity = 0;               // fade out
+        timer = setTimeout(() => {
+            heading.textContent = text;
+            heading.style.opacity = 1;           // fade back in
+        }, 250);
+    }
+
+    document.querySelectorAll('.circle-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => setHeading(btn.dataset.title));
+        btn.addEventListener('mouseleave', () => setHeading(defaultText));
+        btn.addEventListener('focus', () => setHeading(btn.dataset.title));   // keyboard users
+        btn.addEventListener('blur', () => setHeading(defaultText));
+    });
+
+    function showContent(name) {
+    document.querySelector('.' + name + '-box').scrollIntoView({ behavior: 'smooth' });
+}
+
+</script>
