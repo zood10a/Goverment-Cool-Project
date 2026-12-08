@@ -8,15 +8,20 @@
 </head>
 
 <body>
-
+    <nav class="fixed-nav">
+        <div class="nav-col">
+            <button class="nav-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">Home</button>
+            <button class="nav-btn" data-title="Sources" onclick="showContent('Sources')">Sources</button>
+        </div>
+    </nav>
+    
     <div class="container">
-
         <section class="Main-box">
                 <h1 class="Main-Text">Three Forms of Government</h1>
                 <div class="button-container">
                     <button class="Main circle-btn democracy-btn" data-title="Democracy" onclick="showContent('Democracy')"> <img class="button-icon" src="Vector Arts/ButtonD.png" alt="Democracy Button"></button>
                     <button class="Main circle-btn oligarchy-btn" data-title="Oligarchy" onclick="showContent('Oligarchy')"> <img class="button-icon" src="Vector Arts/Oligarchy.png" alt="Oligarchy Button"></button>   
-                    <button class="Main circle-btn autocracy-btn"" data-title="Autocracy" onclick="showContent('Autocracy')"> <img class="button-icon" src="Vector Arts/Autocracy.png" alt="Autocracy Button"></button>
+                    <button class="Main circle-btn autocracy-btn" data-title="Autocracy" onclick="showContent('Autocracy')"> <img class="button-icon" src="Vector Arts/Autocracy.png" alt="Autocracy Button"></button>
                 </div>
                 <img class="Democracy" src="Vector Arts/us-supreme-court-building-2225765_1280.jpg" alt="Box 1 Image">
                 <img class="Oligarchy" src="Vector Arts/palazzo-ducale-doges-palace-venice.jpg" alt="Box 2 Image">
@@ -24,19 +29,63 @@
         </section>
 
         <section class="Democracy-box">
-                <h1>Box 2</h1>
-                <p>This is the content of Box 2.</p>
-        </section>
+                <h1>Democracy</h1>
+                <h2>a system of rule that permits citizens to play a significant part in the governmental process.</h2>
+                <p>There are many different types of democracy, but they all share the common principle that power ultimately resides with the people.</p>            
+                <p class="underline-text">The Types of Democracys Are</p>
+                <p>Direct Democracy</p>
+                <p>Representative Democracy</p>
+                <p class="underline-text">Then Governments That used Democracy are </p>
+                <ul>
+                    <li>United States of America</li>
+                    <li>Canada</li>
+                    <li>Germany</li>
+                    <li>France</li>
+                    <li>Norway</li>
+                    <li>Denmark</li>
+                    <li>Sweden</li>
+                    <li>Finland</li>
+                    <li>Iceland</li>
+                    <li>Switzerland</li>
+                    <li>New Zealand</li>
+                    <li>Australia</li>
+                    <li>Canada</li>
+                    <li>Ireland</li>
+                    <li>Germany</li>
+                    <li>Netherlands</li>
+                    <li>United Kingdom</li>
+                    <li>Japan</li>
+                    <li>Taiwan</li>
+                    <li>India</li>
+                    <li>South Korea</li>
+                    <li>Chile</li>
+                    <li>Belgium</li>
+                    <li>Poland</li>
+                    <li>France</li>
+                    <li>Italy</li>
+                    <li>South Africa</li>
+                    <li>Brazil</li>
+                    <li>Argentina</li>
+                    <li>Indonesia</li>
+                </ul>
+            </section>
 
         <section class="Oligarchy-box">
-                <h1>Box 3</h1>
+                <h1>Oligarchy</h1>
+                <h2>Definition</h2>
                 <p>This is the content of Box 3.</p>
         </section>
 
 
         <section class="Autocracy-box">
-                <h1>Box 4</h1>
+                <h1>Autocracy</h1>
+                <h2>Definition</h2>
                 <p>This is the content of Box 4.</p>
+        </section>
+    
+        <section class="Sources-box">
+                <h1>Sources</h1>
+                <p1>This is the content of the Sources box.</p1>
         </section>
     </div>
 

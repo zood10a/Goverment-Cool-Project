@@ -177,30 +177,99 @@ section {
     opacity: 1;
 }
 
+.fixed-nav {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: flex-start;   /* keeps the row buttons level with Home, not stretched to the column's height */
+    gap: 10px;
+    z-index: 1000;
+}
+
+.nav-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    padding: 10px 18px;
+    border: 2px solid white;
+    border-radius: 999px;
+    background: rgba(26, 26, 46, 0.8);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(74, 21, 75, 0.9);
+}
+
 .Main-Text {
     transition: opacity 0.25s ease;
 }
 
 .Democracy-box {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 0px 60px;      
+    height: auto;
+    min-height: 100vh;            
+    overflow: visible;             
+    text-align: center;
+    font-size: 45px;
+    color: white;
     background-color: rgb(10, 45, 90) ;
 }
 
-.Democracy-box h1,p {
-    color: white;
+.Democracy-box h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.Democracy-box p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.Democracy-box ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));  /* as many columns as fit */
+    gap: 10px;
+    list-style: none;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 20px;
+}
+
+.Democracy-box li {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 10px;
+    border: 2px solid white;
+    background: rgba(26, 26, 46, 0.85);
+    text-align: center;
+}
+
+.underline-text {
+  text-decoration: underline;
 }
 
 .Oligarchy-box {
+    color: white;
     background-color: rgb(65, 14, 109);
 }
 
-.Oligarchy-box h1,p {
-    color: white;
-}
-
 .Autocracy-box {
+    color: white;
     background-color: rgb(90, 15, 35);
 }
 
-.Autocracy-box h1,p {
+.Sources-box {
     color: white;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #4a154b 100%);
 }
