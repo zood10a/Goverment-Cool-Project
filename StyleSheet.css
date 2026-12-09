@@ -173,7 +173,7 @@ section {
 /* fade in the matching layer on hover */
 .Main-box:has(.circle-btn:nth-child(1):hover) img.Democracy,
 .Main-box:has(.circle-btn:nth-child(2):hover) img.Oligarchy,
-.Main-box:has(.circle-btn:nth-child(3):hover) img.autocracy {
+.Main-box:has(.circle-btn:nth-child(3):hover) img.Autocracy {
     opacity: 1;
 }
 
