@@ -95,27 +95,36 @@
 
 <script>
     const heading = document.querySelector('.Main-Text');
-    const defaultText = heading.textContent;     // "These are the three forms of government"
+    const defaultText = heading.textContent;     
     let timer;
 
     function setHeading(text) {
-        clearTimeout(timer);                     // avoids glitches when moving between buttons quickly
-        heading.style.opacity = 0;               // fade out
+        clearTimeout(timer);                     
         timer = setTimeout(() => {
             heading.textContent = text;
-            heading.style.opacity = 1;           // fade back in
+            heading.style.opacity = 1;           
         }, 250);
     }
 
     document.querySelectorAll('.circle-btn').forEach(btn => {
         btn.addEventListener('mouseenter', () => setHeading(btn.dataset.title));
         btn.addEventListener('mouseleave', () => setHeading(defaultText));
-        btn.addEventListener('focus', () => setHeading(btn.dataset.title));   // keyboard users
+        btn.addEventListener('focus', () => setHeading(btn.dataset.title));   
         btn.addEventListener('blur', () => setHeading(defaultText));
     });
 
     function showContent(name) {
     document.querySelector('.' + name + '-box').scrollIntoView({ behavior: 'smooth' });
 }
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        entry.target.classList.toggle('in-view', entry.isIntersecting);
+    });
+}, { threshold: 0.2 });     
+
+document.querySelectorAll('section:not(.Main-box)').forEach(section => {
+    observer.observe(section);
+});
+
 
 </script>

@@ -97,7 +97,7 @@ section {
 
 .democracy-btn {
     --ring-style: solid;
-    --ring-color: blue;
+    --ring-color: #0000ff;
 }
 
 .oligarchy-btn {
@@ -225,15 +225,25 @@ section {
     background-color: rgb(10, 45, 90) ;
 }
 
+.Democracy-box h1 {
+    font-size: 50px;
+    margin-bottom: 40px;
+    text-decoration: underline overline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 3px;
+    text-decoration-color: blue;
+    text-decoration-style: dotted;
+}
+
 .Democracy-box h2 {
     font-size: 30px;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
 }
 
 .Democracy-box p {
     font-size: 20px;
     line-height: 1.5;
-    margin-bottom: 10px;
+    margin: 14px;
 }
 
 .Democracy-box ul {
@@ -247,11 +257,11 @@ section {
 }
 
 .Democracy-box li {
-    font-size: 18px;
+    font-size: 15px;
     line-height: 1.5;
-    padding: 10px;
-    border: 2px solid white;
-    background: rgba(26, 26, 46, 0.85);
+    padding: 14px;
+    border: 2px solid rgb(0, 0, 255);
+    background: rgba(20, 20, 27, 0.39);
     text-align: center;
 }
 
@@ -272,4 +282,28 @@ section {
 .Sources-box {
     color: white;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #4a154b 100%);
+}
+
+section:not(.Main-box) > * {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.in-view > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section.in-view > *:nth-child(2) { transition-delay: 0.1s; }
+section.in-view > *:nth-child(3) { transition-delay: 0.2s; }
+section.in-view > *:nth-child(4) { transition-delay: 0.3s; }
+section.in-view > *:nth-child(n+5) { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+    section:not(.Main-box) > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
