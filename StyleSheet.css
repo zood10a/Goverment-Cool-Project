@@ -222,7 +222,10 @@ section {
     text-align: center;
     font-size: 45px;
     color: white;
-    background-color: rgb(10, 45, 90) ;
+        background:
+            linear-gradient(rgba(10, 45, 90, 0.47), rgba(10, 45, 90, 0.47)),   /* color tint (same as the hover tint) */
+            linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),            /* darkening, like brightness(0.4) */
+            url('Vector Arts/us-supreme-court-building-2225765_1280.jpg') center / cover no-repeat;
 }
 
 .Democracy-box h1 {
@@ -247,16 +250,18 @@ section {
 }
 
 .Democracy-box ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));  /* as many columns as fit */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;     
     gap: 10px;
     list-style: none;
     width: 100%;
-    max-width: 1000px;
-    padding: 0 20px;
+    max-width: 1600px;
+    padding: 0 40px;
 }
 
 .Democracy-box li {
+    flex: 0 0 170px;           
     font-size: 15px;
     line-height: 1.5;
     padding: 14px;
@@ -265,18 +270,223 @@ section {
     text-align: center;
 }
 
+.Democracy-box li[data-tip] {
+    position: relative;          /* tooltip is positioned against each box */
+    cursor: help;
+}
+
+.Democracy-box li[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;            /* without this the tip sits inside the box */
+    bottom: calc(100% + 8px);      /* puts it above the box */
+    left: 50%;
+    transform: translateX(-50%);   /* centers it over the box */
+    width: 220px;
+    padding: 10px 12px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.Democracy-box li[data-tip]:hover {
+    z-index: 20;                 /* keeps the tooltip above neighboring boxes */
+}
+
+.Democracy-box li[data-tip]:hover::after {
+    opacity: 1;
+}
+
 .underline-text {
   text-decoration: underline;
 }
 
 .Oligarchy-box {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 30px 40px 60px;      
+    height: auto;
+    min-height: 100vh;            
+    overflow: visible;             
+    text-align: center;
+    font-size: 45px;
     color: white;
-    background-color: rgb(65, 14, 109);
+        background:
+        linear-gradient(var(--tint), var(--tint)),
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        var(--bg-img) center / cover no-repeat;
+}
+
+.Oligarchy-box h1 {
+    font-size: 50px;
+    margin-bottom: 40px;
+    Text-decoration: underline overline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 3px;
+    text-decoration-color: rgb(15, 48, 90);
+    text-decoration-style: dashed;
+}
+
+.Oligarchy-box h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.Oligarchy-box p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 14px;
+}
+
+.Oligarchy-box ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;     /* centers every row, including the short last one */
+    gap: 10px;
+    list-style: none;
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 40px;
+}
+
+.Oligarchy-box li {
+    flex: 0 0 170px;             /* every box the same fixed width */
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 14px;
+    border: 2px solid rgb(100, 21, 170);
+    background: rgba(20, 20, 27, 0.39);
+    text-align: center;
+}
+
+.Oligarchy-box li[data-tip] {
+    position: relative;          /* tooltip is positioned against each box */
+    cursor: help;
+}
+
+.Oligarchy-box li[data-tip]::after {
+    content: attr(data-tip);     
+    position: absolute;
+    bottom: calc(100% + 8px);    
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    padding: 10px 12px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.Oligarchy-box li[data-tip]:hover {
+    z-index: 20;                
+}
+
+.Oligarchy-box li[data-tip]:hover::after {
+    opacity: 1;
 }
 
 .Autocracy-box {
+    justify-content: flex-start;
+    align-items: center;
+    padding: 30px 40px 60px;      
+    height: auto;
+    min-height: 100vh;            
+    overflow: visible;             
+    text-align: center;
+    font-size: 45px;
     color: white;
-    background-color: rgb(90, 15, 35);
+        background:
+        linear-gradient(var(--tint), var(--tint)),
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        var(--bg-img) center / cover no-repeat;
+}
+
+.Autocracy-box h1 {
+    font-size: 50px;
+    margin-bottom: 40px;
+    Text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 3px;
+    text-decoration-color: rgba(194, 32, 75, 0.425);
+    text-decoration-style: double;
+}
+
+.Autocracy-box h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.Autocracy-box p {
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 14px;
+}
+
+.Autocracy-box ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;     
+    gap: 10px;
+    list-style: none;
+    width: 100%;
+    max-width: 1600px;
+    padding: 0 40px;
+}
+
+.Autocracy-box li {
+    flex: 0 0 170px;           
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 14px;
+    border: 2px solid rgb(180, 29, 70);
+    background: rgba(20, 20, 27, 0.39);
+    text-align: center;
+}
+
+.Autocracy-box li[data-tip] {
+    position: relative;         
+    cursor: help;
+}
+
+.Autocracy-box li[data-tip]::after {
+    content: attr(data-tip);     
+    position: absolute;
+    bottom: calc(100% + 8px);    
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    padding: 10px 12px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: rgba(26, 26, 46, 0.95);
+    color: white;
+    font-size: 13px;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+}
+
+.Autocracy-box li[data-tip]:hover {
+    z-index: 20;                
+}
+
+.Autocracy-box li[data-tip]:hover::after {
+    opacity: 1;
 }
 
 .Sources-box {
@@ -307,3 +517,6 @@ section.in-view > *:nth-child(n+5) { transition-delay: 0.4s; }
         transition: none;
     }
 }
+
+.Oligarchy-box { --tint: rgba(65, 14, 109, 0.47); --bg-img: url('Vector Arts/palazzo-ducale-doges-palace-venice.jpg'); }
+.Autocracy-box { --tint: rgba(90, 15, 35, 0.43);  --bg-img: url('Vector Arts/winter-palace-in-st-petersburg.jpg'); }
